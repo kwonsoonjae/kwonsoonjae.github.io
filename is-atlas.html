@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="assets/favicon.svg?v=20261014b" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png?v=20261014b" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/icon-192.png?v=20261014b" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261014b" sizes="180x180">
+<title>IS Atlas · Soonjae Kwon</title>
+<meta name="description" content="IS Atlas, a public research map of nine leading journals in information systems and related fields, built and run by Soonjae Kwon.">
+<link rel="canonical" href="https://kwonsoonjae.github.io/is-atlas.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Soonjae Kwon">
+<meta property="og:title" content="IS Atlas · Soonjae Kwon">
+<meta property="og:description" content="IS Atlas, a public research map of nine leading journals in information systems and related fields, built and run by Soonjae Kwon.">
+<meta property="og:url" content="https://kwonsoonjae.github.io/is-atlas.html">
+<meta property="og:image" content="https://kwonsoonjae.github.io/assets/og-card.jpg?v=20261014">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Soonjae Kwon. I build AI systems, then measure what they change.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IS Atlas · Soonjae Kwon">
+<meta name="twitter:description" content="IS Atlas, a public research map of nine leading journals in information systems and related fields, built and run by Soonjae Kwon.">
+<meta name="twitter:image" content="https://kwonsoonjae.github.io/assets/og-card.jpg?v=20261014">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Inter only fills accented Latin that Pretendard lacks; loaded without holding the first paint -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="assets/site.css?v=20261222">
+</head>
+<body class="page-atlas">
+
+<div class="progress" id="progress"></div>
+<div class="topbar" id="topbar">
+  <div class="wrap">
+    <a class="monogram" href="./">Soonjae Kwon</a>
+    <nav class="topnav" id="nav" aria-label="Pages">
+      <a href="research.html">Research</a>
+      <a href="projects.html">Projects</a>
+      <a href="teaching.html">Teaching</a>
+      <a href="is-atlas.html" class="on" aria-current="page">IS Atlas</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<section class="atlas reveal" id="atlas">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">Side project</span><h1 class="sec-title">IS Atlas</h1><a class="atlas-site" href="https://isatlas.org/" target="_blank" rel="noopener">isatlas.org</a></div>
+    <div class="atlas-top">
+      <div class="atlas-video">
+        <video id="atlas-video" muted loop playsinline preload="none" poster="assets/isatlas-promo-poster.jpg" aria-label="IS Atlas promo video">
+          <source data-src="assets/isatlas-promo.av1.mp4" type='video/mp4; codecs="av01.0.08M.08, opus"'>
+          <source data-src="assets/isatlas-promo.mp4" type="video/mp4">
+        </video>
+        <button class="av-sound" type="button" aria-pressed="false" aria-label="Turn sound on">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="off" d="M17 9.5l5 5M22 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="atlas-intro">
+        <p class="atlas-sub">A public research map of nine leading journals in information systems and related fields, which I build and run. New papers, research trends, and coauthor networks, updated every week.</p>
+        <dl class="atlas-stats">
+          <div><dt>Journals</dt><dd data-k="n_journals">9</dd></div>
+          <div><dt>Papers</dt><dd data-k="n_papers">24,000+</dd></div>
+          <div><dt>Authors</dt><dd data-k="n_authors">25,000+</dd></div>
+        </dl>
+        <div class="atlas-latest" aria-live="polite">
+          <div class="atlas-lbl">Latest in ISR&nbsp;· MISQ&nbsp;· JMIS <span class="atlas-dot" hidden></span></div>
+          <ol class="atlas-list" id="atlas-latest"><li class="atlas-ph"><a href="https://isatlas.org/latest" target="_blank" rel="noopener">See this week&rsquo;s papers on IS Atlas</a></li></ol>
+          <div class="atlas-foot" id="atlas-foot">Live from isatlas.org</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="inside"><div class="wrap"><div class="sec-head"><span class="sec-num">i.</span><h2 class="sec-title">What is inside</h2></div>
+<div class="cards three stag"><a class="card shot" href="https://isatlas.org/latest" target="_blank" rel="noopener"><img src="assets/atlas/digest.webp" width="960" height="1200" loading="lazy" alt="The weekly digest page"><div class="card-b"><h3 class="card-t">Weekly digest</h3><p>Every new paper in nine journals, with a short summary and tags for topic and method.</p></div></a><a class="card shot" href="https://isatlas.org/field" target="_blank" rel="noopener"><img src="assets/atlas/trends.webp" width="960" height="1200" loading="lazy" alt="The research trends page listing rising topics"><div class="card-b"><h3 class="card-t">Trends and gaps</h3><p>Which topics, methods, and theories are growing, and which combinations few papers have tried.</p></div></a><a class="card shot" href="https://isatlas.org/draft/example" target="_blank" rel="noopener"><img src="assets/atlas/manuscript.webp" width="960" height="1200" loading="lazy" alt="Example result of the manuscript check"><div class="card-b"><h3 class="card-t">Manuscript check</h3><p>Where a draft sits in the literature, and which editors and reviewers work closest to it.</p></div></a></div>
+<p class="note">Screens from December 2026. The interface is in Korean.</p>
+</div></section>
+<section id="rising" class="reveal" hidden><div class="wrap"><div class="sec-head"><span class="sec-num">ii.</span><h2 class="sec-title">Rising topics</h2></div>
+<p class="sec-p">Topics whose share of recent IS papers has grown the most, live from IS Atlas.</p>
+<ol class="atlas-rise" id="atlas-rise"></ol>
+</div></section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="contact">
+  <div class="wrap contact-row">
+    <div>
+      <h2 class="contact-t">Contact</h2>
+      <p class="contact-lede">Open to research ideas, lectures, and collaborations.<br><em>Email</em> is the best way to reach me.</p>
+    </div>
+    <div class="cta-row">
+      <a class="btn ico" href="mailto:soonjaekwon@kaist.ac.kr"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Email</a>
+      <a class="btn ghost ico" href="https://scholar.google.com/citations?user=0NbMjwcAAAAJ" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>Google Scholar</a>
+      <a class="btn ghost ico" href="https://www.linkedin.com/in/soonjae-kwon/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Soonjae Kwon&nbsp;· 권순재</span>
+  </div>
+</footer>
+
+<script src="assets/site.js?v=20261222" defer></script>
+</body>
+</html>

@@ -1,5 +1,8 @@
 /* kwonsoonjae.github.io — nav, motion, IS Atlas live data. */
 (() => {
+  /* old one-page links (/#research, ...) lead to the new pages */
+  const moved = { "#research": "research.html", "#projects": "projects.html", "#atlas": "is-atlas.html", "#record": "research.html#record" };
+  if (/\/(index\.html)?$/.test(location.pathname) && moved[location.hash]) { location.replace(moved[location.hash]); return; }
   const root = document.documentElement;
   root.classList.add("js");
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -46,28 +49,20 @@
     requestAnimationFrame(() => requestAnimationFrame(() => h1.classList.add("go")));
   }
 
-  /* ---------- nav: current section + sliding underline ---------- */
+  /* ---------- nav: current page + sliding underline ---------- */
   const nav = $("#nav");
   const links = $$("a", nav);
-  const secs = links.map(a => document.querySelector(a.getAttribute("href")));
   const ink = document.createElement("span"); ink.className = "nav-ink"; nav.appendChild(ink);
   const moveInk = a => {
     if (!a || !a.offsetWidth) { ink.style.opacity = 0; return; }
     ink.style.opacity = 1; ink.style.width = a.offsetWidth + "px";
     ink.style.transform = `translateX(${a.offsetLeft}px)`;
   };
-  const spy = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    const i = secs.indexOf(e.target);
-    links.forEach((a, j) => a.classList.toggle("on", i === j));
-    moveInk(links[i]);
-  }), { rootMargin: "-30% 0px -60% 0px" });
-  secs.forEach(x => x && spy.observe(x));
-  links.forEach(a => {
-    a.addEventListener("mouseenter", () => moveInk(a));
-    a.addEventListener("mouseleave", () => moveInk($("a.on", nav)));
-  });
-  addEventListener("resize", () => moveInk($("a.on", nav)));
+  const rest = () => moveInk($("a.on", nav));
+  links.forEach(a => { a.addEventListener("mouseenter", () => moveInk(a)); a.addEventListener("mouseleave", rest); });
+  addEventListener("resize", rest);
+  if (document.fonts) document.fonts.ready.then(rest);
+  rest();
   onScroll();
 
   /* ---------- IS Atlas promo: load near view, play muted while on screen ---------- */
@@ -92,7 +87,7 @@
   }
 
   /* ---------- IS Atlas live data (isatlas.org/showcase.json, CORS for this site only) ---------- */
-  (async () => {
+  if ($("#atlas-latest")) (async () => {
     try {
       const r = await fetch("https://isatlas.org/showcase.json", { mode: "cors" });
       if (!r.ok) return;
@@ -105,6 +100,13 @@
         $("#atlas-latest").innerHTML = d.latest.map(p =>
           `<li><a href="${esc(p.url)}" target="_blank" rel="noopener"><span class="v">${esc(p.venue)}</span><span class="t">${esc(p.title)}</span><span class="d">${mon(p.date)}</span></a></li>`).join("");
         $(".atlas-dot").hidden = false;
+      }
+      if (d.rising && d.rising.length) {
+        $("#atlas-rise").innerHTML = d.rising.map(r =>
+          `<li><a href="${esc(r.url)}" target="_blank" rel="noopener"><span class="n">${esc(r.name)}</span>` +
+          `<svg viewBox="0 0 ${+r.spark.w || 104} ${+r.spark.h || 26}" preserveAspectRatio="none" aria-hidden="true"><polyline class="all" points="${esc(r.spark.all)}"/><polyline class="rec" points="${esc(r.spark.recent || "")}"/></svg>` +
+          `<b>×${Number(r.ratio).toFixed(1)}</b></a></li>`).join("");
+        $("#rising").hidden = false;
       }
       if (d.updated) $("#atlas-foot").textContent = `Live from isatlas.org · digest of ${mon(d.updated)}`;
     } catch (e) { /* the static fallback stays */ }
