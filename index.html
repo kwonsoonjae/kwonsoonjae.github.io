@@ -52,7 +52,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Inter only fills accented Latin that Pretendard lacks; loaded without holding the first paint -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="assets/site.css?v=20261222e">
+<link rel="stylesheet" href="assets/site.css?v=20261222f">
 <script>
 /* page turns slide in the direction of travel (site.js sets it) */
 addEventListener("pagereveal", e => { try { const d = sessionStorage.getItem("turn"); sessionStorage.removeItem("turn"); const v = e.viewTransition; if (!v) return; if (d) v.types.add(d); v.ready.catch(() => {}); v.finished.catch(() => {}); } catch (x) {} });
@@ -77,7 +77,6 @@ addEventListener("pagereveal", e => { try { const d = sessionStorage.getItem("tu
   <div class="wrap home-grid">
     <div class="home-id">
       <h1>Soonjae Kwon</h1>
-      <p class="home-tag">I build <em>AI</em> systems, then <em>measure</em> what they change.</p>
       <p class="hero-sub">I study digital platforms with causal inference and deep learning. I teach <strong>AI Business Strategy</strong> at <strong>KAIST</strong> and build applied AI at <strong>Impact AI</strong>.</p>
       <div class="cta-row" id="contact">
         <a class="btn ico" href="assets/Soonjae_Kwon_CV.pdf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v5h5M12 11v6M9.5 14.5L12 17l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Academic CV</a>
@@ -113,6 +112,6 @@ addEventListener("pagereveal", e => { try { const d = sessionStorage.getItem("tu
   </div>
 </footer>
 
-<script src="assets/site.js?v=20261222e" defer></script>
+<script src="assets/site.js?v=20261222f" defer></script>
 </body>
 </html>

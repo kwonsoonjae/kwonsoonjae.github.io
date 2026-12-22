@@ -150,38 +150,16 @@
     const saved = JSON.parse($("#atlas-data").textContent);
     const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     const mon = x => x ? new Date(x + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "";
-    const cap = t => { t = t.split(" ").map(w => /[A-Z].*[A-Z]/.test(w) ? w : w.toLowerCase()).join(" "); return t[0].toUpperCase() + t.slice(1); };
-    const span = r => `${r[0]}–${r[1]}`;
-    const link = (u, cls, inner, more = "") => `<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener"${more}>${inner}</a>`;
-    const SHORT = { econometric: "Observ. data", lab_exp: "Lab exp.", ml: "Machine learning", analytical: "Analytical model", quasi_exp: "Quasi-exp.", qualitative: "Qualitative", field_exp: "Field exp.", survey: "Survey", text_image: "Text & image", design: "Design science", simulation: "Simulation" };
-    const draw = d => {
-      const sum = Object.fromEntries(saved.latest.map(p => [p.url, p.summary]));
-      $("#atlas-latest").innerHTML = d.latest.map(p => { const s = p.summary || sum[p.url];
-        return link(p.url, "card a-new", `<div class="card-b"><div class="venue"><span>${esc(p.venue)} <span class="v-when">${mon(p.date)}</span></span></div><h3 class="card-t">${esc(p.title)}</h3>${s ? `<p>${esc(s)}</p>` : ""}</div>`); }).join("");
-      const m = d.methods, top = Math.ceil(Math.max(...m.rows.flatMap(r => [r.from, r.to])) / 10) * 10, x = v => v / top * 100;
-      $("#af-methods").innerHTML = `<figcaption><h3>Experiments and machine learning are growing</h3><p><i class="k k0"></i>${span(m.base)}<i class="k k1"></i>${span(m.recent)}, share of papers</p></figcaption>` +
-        m.rows.map(r => link(r.url, "db", `<span class="db-n">${esc(r.name)}</span><span class="db-t"><i class="ln" style="left:${x(Math.min(r.from, r.to))}%;width:${x(Math.abs(r.to - r.from))}%"></i><i class="k0" style="left:${x(r.from)}%"></i><i class="k1" style="left:${x(r.to)}%"></i></span><span class="db-v">${Math.round(r.from)}% → <b>${Math.round(r.to)}%</b></span>`)).join("");
-      /* the heading states a finding, so it changes with the data */
-      const up = m.rows.filter(r => r.to - r.from >= 2).map(r => r.name);
-      if (!(up.some(n => /experiment/i.test(n)) && up.some(n => /machine/i.test(n)))) $("#af-methods h3").textContent = "How research methods are shifting";
-      const ph = d.phenomena, pt = ph.rows[0].n;
-      $("#af-phen").innerHTML = `<figcaption><h3>${esc(cap(ph.rows[0].name))} is the most studied subject</h3><p>Number of papers, ${span(ph.recent)}</p></figcaption>` +
-        ph.rows.map((r, i) => `<div class="hb${i ? "" : " top"}"><span class="hb-n">${esc(cap(r.name))}</span><span class="hb-t"><i style="width:${r.n / pt * 100}%"></i></span><b>${r.n}</b></div>`).join("");
-      const g = d.map, hi = Math.max(...g.rows.flatMap(r => r.cells));
-      $("#af-map").innerHTML = `<figcaption><h3>Which methods each topic relies on</h3><p>Number of papers since ${g.since} in the eight largest topics. Brighter cells hold more papers, and each cell opens its list on IS Atlas.</p></figcaption>
-        <div class="hm-x" tabindex="0" role="region" aria-label="Topics by method"><table class="hm"><thead><tr><th scope="col">Topic</th>${g.methods.map(c => `<th scope="col" title="${esc(c.name)}">${esc(SHORT[c.key] || c.name)}</th>`).join("")}</tr></thead><tbody>` +
-        g.rows.map(r => `<tr><th scope="row">${link(r.url, "", esc(r.name))}</th>${r.cells.map((n, i) => { const a = n ? .08 + .92 * Math.sqrt(n / hi) : 0;
-          return `<td>${n ? link(r.urls[i], a > .5 ? "c dk" : "c", n, ` style="--a:${a.toFixed(2)}" title="${esc(r.name)} · ${esc(g.methods[i].name)}: ${n} ${n === 1 ? "paper" : "papers"}"`) : '<span class="c z">0</span>'}</td>`; }).join("")}</tr>`).join("") + "</tbody></table></div>";
-      $("#atlas-foot").textContent = `Last update ${mon(d.updated)}.`;
+    const draw = list => {
+      $("#atlas-latest").innerHTML = list.map(p => `<li><a href="${esc(p.url)}" target="_blank" rel="noopener"><span class="v">${esc(p.venue)}</span><span class="t">${esc(p.title)}</span><span class="d">${mon(p.date)}</span></a></li>`).join("");
     };
-    draw(saved);
+    draw(saved.latest);
     try {
       const r = await fetch("https://isatlas.org/showcase.json", { mode: "cors" });
       if (!r.ok) return;
       const d = await r.json();
       $$(".atlas-stats dd[data-k]").forEach(el => { if (d[el.dataset.k]) el.textContent = Number(d[el.dataset.k]).toLocaleString("en-US"); });
-      const full = d.methods && d.phenomena && d.map;
-      draw({ ...saved, ...(d.latest && d.latest.length ? { latest: d.latest } : {}), ...(full ? { methods: d.methods, phenomena: d.phenomena, map: d.map, updated: d.updated } : {}) });
+      if (d.latest && d.latest.length) draw(d.latest);
     } catch (e) { /* the saved copy stays */ }
   })();
 })();

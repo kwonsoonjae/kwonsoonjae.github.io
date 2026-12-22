@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Inter only fills accented Latin that Pretendard lacks; loaded without holding the first paint -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="assets/site.css?v=20261222e">
+<link rel="stylesheet" href="assets/site.css?v=20261222f">
 <script>
 /* page turns slide in the direction of travel (site.js sets it) */
 addEventListener("pagereveal", e => { try { const d = sessionStorage.getItem("turn"); sessionStorage.removeItem("turn"); const v = e.viewTransition; if (!v) return; if (d) v.types.add(d); v.ready.catch(() => {}); v.finished.catch(() => {}); } catch (x) {} });
@@ -57,7 +57,7 @@ addEventListener("pagereveal", e => { try { const d = sessionStorage.getItem("tu
   </div>
 </header>
 <section id="areas"><div class="wrap"><div class="sec-head"><h2 class="sec-title">What I teach</h2></div>
-<div class="duo reveal"><ul class="fields"><li>AI and Strategy</li><li>Data and Programming</li><li>Information Systems</li><li>Research Methods</li></ul><dl class="tools"><div><dt>Programming</dt><dd>Python, R, Stata, SQL</dd></div><div><dt>Machine learning</dt><dd>PyTorch, Computer vision, Text mining</dd></div><div><dt>Generative AI</dt><dd>LLM APIs, Prompting, RAG, AI agents, n8n</dd></div><div><dt>Causal inference</dt><dd>Experiments, Regression discontinuity, Matching, Panel models</dd></div></dl></div>
+<div class="duo reveal"><ul class="fields"><li>Information Systems</li><li>Research Methods</li><li>Data and Programming</li><li>AI and Strategy</li></ul><dl class="tools"><div><dt>Programming</dt><dd>Python, R, Stata, SQL</dd></div><div><dt>Machine learning</dt><dd>PyTorch, Computer vision, Text mining</dd></div><div><dt>Agentic AI</dt><dd>LLM, MCP, RAG, HITL, n8n</dd></div><div><dt>Causal inference</dt><dd>Experiments, RD, DID, Matching, Panel models</dd></div></dl></div>
 </div></section>
 <section id="courses"><div class="wrap"><div class="sec-head"><h2 class="sec-title">Courses taught</h2></div>
 <div class="schools stag"><div class="school"><h3>KAIST</h3><p>College of Business</p><ul><li><b>AI Business Strategy</b><span>Winter 2026</span><span>In progress</span></li><li><b>AI Business Strategy</b><span>Fall 2026</span><span>57 students</span></li></ul></div><div class="school"><h3>UNIST</h3><p>Ulsan National Institute of Science and Technology</p><ul><li><b>Analytics Programming</b><span>Spring 2023</span><span>Rated 4.8/5.0</span></li><li><b>Text Mining</b><span>Spring 2023</span><span>Rated 4.7/5.0</span></li></ul></div></div>
@@ -93,6 +93,6 @@ addEventListener("pagereveal", e => { try { const d = sessionStorage.getItem("tu
   </div>
 </footer>
 
-<script src="assets/site.js?v=20261222e" defer></script>
+<script src="assets/site.js?v=20261222f" defer></script>
 </body>
 </html>
