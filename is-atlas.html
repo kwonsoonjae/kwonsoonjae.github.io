@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Inter only fills accented Latin that Pretendard lacks; loaded without holding the first paint -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="assets/site.css?v=20261222f">
+<link rel="stylesheet" href="assets/site.css?v=20261222g">
 <script>
 /* page turns slide in the direction of travel (site.js sets it) */
 addEventListener("pagereveal", e => { try { const d = sessionStorage.getItem("turn"); sessionStorage.removeItem("turn"); const v = e.viewTransition; if (!v) return; if (d) v.types.add(d); v.ready.catch(() => {}); v.finished.catch(() => {}); } catch (x) {} });
@@ -80,13 +80,17 @@ addEventListener("pagereveal", e => { try { const d = sessionStorage.getItem("tu
 </section>
 <section id="atlas-find"><div class="wrap">
   <h2 class="sec-title">Search your name</h2>
-  <p class="sec-p">Each author in IS Atlas has a page. Look up yourself, a coauthor, or someone whose work you follow.</p>
+  <p class="sec-p">Each author in IS Atlas has a page. <br>Look up yourself, a coauthor, or someone whose work you follow.</p>
   <form class="find" action="https://isatlas.org/search" method="get" target="_blank" rel="noopener" role="search">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    <input type="search" name="q" aria-label="Author name" placeholder="Author name" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search" required>
+    <input type="search" name="q" aria-label="Search IS Atlas" placeholder="Papers, authors, theories, topics, methods" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" required>
     <button type="submit">Search</button>
   </form>
-  <p class="find-eg">For example, <a href="https://isatlas.org/search?q=Oh+Wonseok" target="_blank" rel="noopener">Oh Wonseok</a></p>
+  <ul class="find-eg">
+    <li><a href="https://isatlas.org/author/A5081945449" target="_blank" rel="noopener"><span>Author</span>Oh Wonseok</a></li>
+    <li><a href="https://isatlas.org/field/theory/technology-acceptance" target="_blank" rel="noopener"><span>Theory</span>Technology acceptance model</a></li>
+    <li><a href="https://isatlas.org/paper/W3151685851" target="_blank" rel="noopener"><span>Paper</span>Design Science in Information Systems Research</a></li>
+  </ul>
 </div></section>
 <script type="application/json" id="atlas-data">{"latest":[{"venue":"ISR","title":"AI Outsourcing under Free-Riding: Data, Talent, and Computing Resources","date":"2026-12-18","url":"https://isatlas.org/paper/W7252868778"},{"venue":"ISR","title":"So You Think You are Safe? Implications of Quality Uncertainty in Security Software","date":"2026-12-17","url":"https://isatlas.org/paper/W1177422127"},{"venue":"ISR","title":"Decision Considerations Influencing Information Systems Modularity: A Multimethod Study of LEGO","date":"2026-12-16","url":"https://isatlas.org/paper/W7236438626"}]}</script>
 
@@ -96,6 +100,6 @@ addEventListener("pagereveal", e => { try { const d = sessionStorage.getItem("tu
   </div>
 </footer>
 
-<script src="assets/site.js?v=20261222f" defer></script>
+<script src="assets/site.js?v=20261222g" defer></script>
 </body>
 </html>

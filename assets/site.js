@@ -162,4 +162,60 @@
       if (d.latest && d.latest.length) draw(d.latest);
     } catch (e) { /* the saved copy stays */ }
   })();
+  /* ---------- IS Atlas search box: suggestions from isatlas.org while typing; the form still works without them ---------- */
+  const find = $(".find");
+  if (find) {
+    const inp = $("input", find), HOST = "https://isatlas.org";
+    const box = Object.assign(document.createElement("ul"), { className: "find-sg", id: "find-sg", hidden: true });
+    box.setAttribute("role", "listbox"); box.setAttribute("aria-label", "Suggestions");
+    find.append(box);
+    Object.entries({ role: "combobox", "aria-autocomplete": "list", "aria-controls": "find-sg", "aria-expanded": "false" }).forEach(a => inp.setAttribute(...a));
+    let at = -1, timer, ctl, off = false;
+    const seen = new Map();
+    const shut = () => { box.hidden = true; at = -1; inp.setAttribute("aria-expanded", "false"); inp.removeAttribute("aria-activedescendant"); };
+    const pick = i => {
+      const rows = [...box.children]; at = i;
+      rows.forEach((r, k) => r.setAttribute("aria-selected", String(k === i)));
+      inp.setAttribute("aria-activedescendant", rows[i].id); rows[i].scrollIntoView({ block: "nearest" });
+    };
+    const show = rows => {
+      box.replaceChildren(...rows.map((r, i) => {
+        const li = document.createElement("li"), a = document.createElement("a"), n = document.createElement("span"), m = document.createElement("i");
+        li.id = "find-sg-" + i; li.setAttribute("role", "option"); li.setAttribute("aria-selected", "false");
+        a.href = HOST + r.href; a.target = "_blank"; a.rel = "noopener"; a.tabIndex = -1;
+        n.textContent = r.label; m.textContent = r.meta; a.append(n, m); li.append(a);
+        return li;
+      }));
+      at = -1; inp.removeAttribute("aria-activedescendant");
+      box.hidden = !rows.length; inp.setAttribute("aria-expanded", String(!!rows.length)); if (rows.length) box.scrollIntoView({ block: "nearest" });
+    };
+    const ask = async () => {
+      const q = inp.value.trim(), key = q.toLowerCase();
+      if (ctl) ctl.abort();
+      if (off || q.length < 2) return shut();
+      if (seen.has(key)) return show(seen.get(key));
+      const mine = ctl = new AbortController();
+      try {
+        const r = await fetch(`${HOST}/frag/suggest?lang=en&m=all&q=${encodeURIComponent(q)}`, { credentials: "omit", signal: mine.signal });
+        if (!r.ok) return shut();
+        const doc = new DOMParser().parseFromString(await r.text(), "text/html");
+        const rows = $$("li a", doc).map(a => ({ href: a.getAttribute("href") || "", label: ($("span", a) || a).textContent, meta: ($("i", a) || { textContent: "" }).textContent })).filter(x => /^\/[a-z]/.test(x.href));
+        seen.set(key, rows);
+        if (mine === ctl && document.activeElement === inp) show(rows);
+      } catch (e) { if (e.name !== "AbortError") { off = true; shut(); } }
+    };
+    inp.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(ask, 150); });
+    inp.addEventListener("focus", () => { if (inp.value.trim().length > 1) ask(); });
+    inp.addEventListener("keydown", e => {
+      if (e.isComposing) return;
+      const n = box.hidden ? 0 : box.children.length;
+      if (n && (e.key === "ArrowDown" || e.key === "ArrowUp")) { e.preventDefault(); pick(e.key === "ArrowDown" ? (at + 1) % n : (at <= 0 ? n : at) - 1); }
+      else if (e.key === "Enter" && n && at >= 0) { e.preventDefault(); $("a", box.children[at]).click(); shut(); }
+      else if (e.key === "Escape" && n) { e.preventDefault(); shut(); }
+    });
+    find.addEventListener("submit", () => { clearTimeout(timer); if (ctl) ctl.abort(); shut(); });
+    find.addEventListener("focusout", e => { if (!find.contains(e.relatedTarget)) shut(); });
+    box.addEventListener("mousedown", e => e.preventDefault()); /* keep focus so the click lands */
+    box.addEventListener("click", shut);
+  }
 })();
