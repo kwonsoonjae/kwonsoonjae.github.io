@@ -29,7 +29,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Inter only fills accented Latin that Pretendard lacks; loaded without holding the first paint -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="assets/site.css?v=20261222d">
+<link rel="stylesheet" href="assets/site.css?v=20261222e">
+<script>
+/* page turns slide in the direction of travel (site.js sets it) */
+addEventListener("pagereveal", e => { try { const d = sessionStorage.getItem("turn"); sessionStorage.removeItem("turn"); const v = e.viewTransition; if (!v) return; if (d) v.types.add(d); v.ready.catch(() => {}); v.finished.catch(() => {}); } catch (x) {} });
+</script>
 </head>
 <body class="page-research">
 
@@ -175,13 +179,13 @@
   </div>
 </section>
 
-<nav class="next" aria-label="Next page"><div class="wrap"><a href="projects.html"><span class="next-k">Next</span><span class="next-t">Projects</span></a></div></nav>
+<nav class="next" aria-label="Next page"><div class="wrap"><a href="projects.html"><span class="next-k">Next</span><span class="next-t">Projects</span><kbd class="next-key" aria-hidden="true">or press the right arrow key</kbd></a></div></nav>
 <footer>
   <div class="wrap">
     <span>© 2026 Soonjae Kwon&nbsp;· 권순재</span>
   </div>
 </footer>
 
-<script src="assets/site.js?v=20261222d" defer></script>
+<script src="assets/site.js?v=20261222e" defer></script>
 </body>
 </html>
