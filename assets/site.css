@@ -630,9 +630,13 @@ section.record { padding: 72px 0; }
   .home { min-height: 0; padding: 104px 0 40px; display: block; }
   .home-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .home-id, .home-photo, .home section { grid-column: 1; grid-row: auto; }
-  .home-photo { width: min(68vw, 300px); justify-self: center; }
+  .home-photo { width: min(56vw, 240px); justify-self: center; }
   #experience { margin-top: 24px; }
-  .home .journey li { padding-bottom: 18px; }
+  .home .journey li { padding-bottom: 15px; }
+  .home h2 { font-size: 18px; }
+  .home .j-what { font-size: 17.5px; }
+  .home .j-when { font-size: 14px; }
+  .home .j-note { font-size: 15px; }
   .duo { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .cards.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .row { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); }
