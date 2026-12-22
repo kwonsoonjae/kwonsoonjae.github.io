@@ -28,6 +28,32 @@
     if (!g.closest(".reveal")) reveal.observe(g);
   });
 
+  /* ---------- figures draw themselves when they come into view ---------- */
+  if (!calm) {
+    const drawn = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      drawn.unobserve(e.target);
+      e.target.classList.add("go");
+      setTimeout(() => { /* back to the plain svg */
+        e.target.classList.remove("draw", "go");
+        $$(".dl,.df", e.target).forEach(x => { x.classList.remove("dl", "df"); x.style.removeProperty("--n"); x.style.removeProperty("--d"); x.style.removeProperty("--o"); });
+      }, 2600);
+    }), { threshold: .35 });
+    $$(".fig > svg").forEach(s => {
+      const parts = $$("path,line,polyline,rect,circle,ellipse,text", s).filter(x => !x.closest("clipPath,defs"));
+      parts.forEach((x, k) => {
+        const open = /^(path|line|polyline)$/.test(x.nodeName) && x.getAttribute("fill") !== "none" ? x.nodeName === "line" : /^(path|line|polyline)$/.test(x.nodeName);
+        const stroke = x.getAttribute("stroke");
+        x.style.setProperty("--d", Math.round(k / parts.length * 1100) + "ms");
+        if (open && stroke && stroke !== "none" && !x.hasAttribute("stroke-dasharray")) {
+          x.style.setProperty("--n", Math.ceil(x.getTotalLength()) + 8); x.classList.add("dl");
+        } else { x.classList.add("df"); if (x.hasAttribute("opacity")) x.style.setProperty("--o", x.getAttribute("opacity")); }
+      });
+      s.classList.add("draw");
+      drawn.observe(s);
+    });
+  }
+
   /* ---------- headline: words rise in ---------- */
   const h1 = $(".hero h1");
   if (h1 && !calm) {
@@ -100,13 +126,6 @@
         $("#atlas-latest").innerHTML = d.latest.map(p =>
           `<li><a href="${esc(p.url)}" target="_blank" rel="noopener"><span class="v">${esc(p.venue)}</span><span class="t">${esc(p.title)}</span><span class="d">${mon(p.date)}</span></a></li>`).join("");
         $(".atlas-dot").hidden = false;
-      }
-      if (d.rising && d.rising.length) {
-        $("#atlas-rise").innerHTML = d.rising.map(r =>
-          `<li><a href="${esc(r.url)}" target="_blank" rel="noopener"><span class="n">${esc(r.name)}</span>` +
-          `<svg viewBox="0 0 ${+r.spark.w || 104} ${+r.spark.h || 26}" preserveAspectRatio="none" aria-hidden="true"><polyline class="all" points="${esc(r.spark.all)}"/><polyline class="rec" points="${esc(r.spark.recent || "")}"/></svg>` +
-          `<b>×${Number(r.ratio).toFixed(1)}</b></a></li>`).join("");
-        $("#rising").hidden = false;
       }
       if (d.updated) $("#atlas-foot").textContent = `Live from isatlas.org · digest of ${mon(d.updated)}`;
     } catch (e) { /* the static fallback stays */ }
