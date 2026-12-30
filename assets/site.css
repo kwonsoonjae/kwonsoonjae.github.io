@@ -546,8 +546,33 @@ details[open].entry.p-abs .e-body { padding: 14px 0 0; }
 @keyframes m-step { 0%, 18% { transform: none; } 23%, 41% { transform: translateY(45px); } 46%, 64% { transform: translateY(90px); } 69%, 95% { transform: translateY(135px); } 100% { transform: none; } }
 .m-fit { animation: m-fit 8s ease 2.6s infinite; transform-origin: 446px 236px; }
 @keyframes m-fit { 0%, 66% { transform: scale(0); } 80%, 96% { transform: scale(1); } 100% { transform: scale(0); } }
-.m-grow { animation: m-grow 6s cubic-bezier(.4,0,.2,1) 2.6s infinite; transform-origin: 562px 160px; }
-@keyframes m-grow { 0%, 6% { transform: scaleY(.37); } 32%, 92% { transform: none; } 100% { transform: scaleY(.37); } }
+.m-cell0 { transform-origin: 0 156px; animation: m-cell0 10s cubic-bezier(.3,0,.2,1) 2.6s infinite; }
+@keyframes m-cell0 { 0% { transform: none; } 4%, 8% { transform: scaleY(0); } 14%, 100% { transform: none; } }
+.m-act0 { animation: m-act0 10s ease 2.6s infinite; }
+@keyframes m-act0 { 0% { opacity: 1; } 4%, 10% { opacity: 0; } 14%, 100% { opacity: 1; } }
+.m-cell1 { transform-origin: 0 156px; animation: m-cell1 10s cubic-bezier(.3,0,.2,1) 2.6s infinite; }
+@keyframes m-cell1 { 0% { transform: none; } 4%, 23% { transform: scaleY(0); } 29%, 100% { transform: none; } }
+.m-act1 { animation: m-act1 10s ease 2.6s infinite; }
+@keyframes m-act1 { 0% { opacity: 1; } 4%, 25% { opacity: 0; } 29%, 100% { opacity: 1; } }
+.m-cell2 { transform-origin: 0 156px; animation: m-cell2 10s cubic-bezier(.3,0,.2,1) 2.6s infinite; }
+@keyframes m-cell2 { 0% { transform: none; } 4%, 38% { transform: scaleY(0); } 44%, 100% { transform: none; } }
+.m-act2 { animation: m-act2 10s ease 2.6s infinite; }
+@keyframes m-act2 { 0% { opacity: 1; } 4%, 40% { opacity: 0; } 44%, 100% { opacity: 1; } }
+.m-cell3 { transform-origin: 0 156px; animation: m-cell3 10s cubic-bezier(.3,0,.2,1) 2.6s infinite; }
+@keyframes m-cell3 { 0% { transform: none; } 4%, 53% { transform: scaleY(0); } 59%, 100% { transform: none; } }
+.m-act3 { animation: m-act3 10s ease 2.6s infinite; }
+@keyframes m-act3 { 0% { opacity: 1; } 4%, 55% { opacity: 0; } 59%, 100% { opacity: 1; } }
+[class^="m-rest"] { opacity: 0; }
+.m-rest0 { animation: m-rest0 10s ease 2.6s infinite; }
+@keyframes m-rest0 { 0% { opacity: 0; } 4%, 10% { opacity: 1; } 14%, 100% { opacity: 0; } }
+.m-rest1 { animation: m-rest1 10s ease 2.6s infinite; }
+@keyframes m-rest1 { 0% { opacity: 0; } 4%, 25% { opacity: 1; } 29%, 100% { opacity: 0; } }
+.m-rest2 { animation: m-rest2 10s ease 2.6s infinite; }
+@keyframes m-rest2 { 0% { opacity: 0; } 4%, 40% { opacity: 1; } 44%, 100% { opacity: 0; } }
+.m-rest3 { animation: m-rest3 10s ease 2.6s infinite; }
+@keyframes m-rest3 { 0% { opacity: 0; } 4%, 55% { opacity: 1; } 59%, 100% { opacity: 0; } }
+.m-margin { animation: m-margin 10s ease 2.6s infinite; }
+@keyframes m-margin { 0% { transform: none; } 4%, 11% { transform: translateX(48px); } 17%, 26% { transform: translateX(36px); } 32%, 41% { transform: translateX(24px); } 47%, 56% { transform: translateX(12px); } 62%, 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { [class^="m-"], .m-flow path { animation: none; } }
 .sub { font-size: clamp(22px, 2.2vw, 27px); font-weight: 700; letter-spacing: -.035em; line-height: 1.2; margin: 8px 0 20px; scroll-margin-top: 100px; }
 .sub .sec-n { margin-left: 10px; }
