@@ -546,6 +546,10 @@ details[open].entry.p-abs .e-body { padding: 14px 0 0; }
 @keyframes m-step { 0%, 18% { transform: none; } 23%, 41% { transform: translateY(45px); } 46%, 64% { transform: translateY(90px); } 69%, 95% { transform: translateY(135px); } 100% { transform: none; } }
 .m-fit { animation: m-fit 8s ease 2.6s infinite; transform-origin: 446px 236px; }
 @keyframes m-fit { 0%, 66% { transform: scale(0); } 80%, 96% { transform: scale(1); } 100% { transform: scale(0); } }
+.m-bar { transform-origin: 0 236px; animation: m-bar 6s cubic-bezier(.3,0,.2,1) 2.6s infinite; }
+@keyframes m-bar { 0%, 100% { transform: none; } 10% { transform: scaleY(.35); } 32%, 92% { transform: none; } }
+.m-pick { transform-origin: 551px 224px; animation: m-pick 6s ease 2.6s infinite; }
+@keyframes m-pick { 0% { opacity: 1; } 8%, 44% { opacity: .25; transform: scale(.94); } 52% { opacity: 1; transform: scale(1.05); } 58%, 100% { opacity: 1; transform: none; } }
 .m-cell0 { transform-origin: 0 156px; animation: m-cell0 10s cubic-bezier(.3,0,.2,1) 2.6s infinite; }
 @keyframes m-cell0 { 0% { transform: none; } 4%, 8% { transform: scaleY(0); } 14%, 100% { transform: none; } }
 .m-act0 { animation: m-act0 10s ease 2.6s infinite; }
