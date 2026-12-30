@@ -748,8 +748,4 @@ section.record { padding: 72px 0; }
 .missing > .wrap { width: 100%; }
 .missing .page-lede { margin-top: 18px; }
 
-/* short texts: one line where it fits, even lines where it does not */
 .page-lede { max-width: none; }
-p { text-wrap: pretty; }
-li { text-wrap: balance; }
-.page-lede, .sub-p, .card-t, .card-b > p, .school li p, .venue, .p-auth, .area-k { text-wrap: balance; }
