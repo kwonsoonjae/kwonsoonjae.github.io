@@ -9,12 +9,10 @@
   const $ = (q, el = document) => el.querySelector(q);
   const $$ = (q, el = document) => [...el.querySelectorAll(q)];
 
-  /* ---------- top bar + scroll progress ---------- */
-  const bar = $("#topbar"), prog = $("#progress");
+  /* ---------- top bar ---------- */
+  const bar = $("#topbar");
   const onScroll = () => {
     bar.classList.toggle("scrolled", scrollY > 10);
-    const max = root.scrollHeight - innerHeight;
-    prog.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
   };
   addEventListener("scroll", onScroll, { passive: true });
 

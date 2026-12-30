@@ -242,8 +242,6 @@ details[open].entry .e-body { padding-left: 14px; }
 
 @media (prefers-reduced-motion: reduce) { details.entry summary, details.entry summary::before { transition: none; } }
 /* ---------- v4.6 interaction ---------- */
-.progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 60; background: var(--accent);
-            transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
 .topnav { position: relative; }
 .topnav a:hover, .topnav a.on { box-shadow: none; }
 .nav-ink { position: absolute; bottom: -6px; height: 1.5px; background: var(--accent); left: 0; width: 0; opacity: 0;
