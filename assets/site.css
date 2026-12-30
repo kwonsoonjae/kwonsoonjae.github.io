@@ -776,3 +776,15 @@ section.record { padding: 72px 0; }
   .atlas-video { align-self: start; margin-top: 8px; }
 }
 @media (max-width: 699px) { .atlas-video { max-width: 420px; } }
+
+/* phones: larger portrait, name across the full width, more air */
+@media (max-width: 480px) {
+  .home { padding-top: 92px; }
+  .home-grid { gap: 0; }
+  .home-photo { width: min(72vw, 300px); }
+  .hero.home h1 { font-size: calc((100vw - 40px) * .166); margin: 36px 0 18px -3px; }
+  .home .hero-sub { font-size: 18px; line-height: 1.6; }
+  .home .cta-row { margin-top: 30px; }
+  #education { margin-top: 60px; }
+  #experience { margin-top: 44px; }
+}
