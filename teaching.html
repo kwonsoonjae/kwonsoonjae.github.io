@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Inter only fills accented Latin that Pretendard lacks; loaded without holding the first paint -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="assets/site.css?v=20261223b">
+<link rel="stylesheet" href="assets/site.css?v=20261230">
 <script>
 /* page turns slide in the direction of travel (site.js sets it) */
 addEventListener("pagereveal", e => { try { const d = sessionStorage.getItem("turn"); sessionStorage.removeItem("turn"); const v = e.viewTransition; if (!v) return; if (d) v.types.add(d); v.ready.catch(() => {}); v.finished.catch(() => {}); } catch (x) {} });
@@ -53,7 +53,7 @@ addEventListener("pagereveal", e => { try { const d = sessionStorage.getItem("tu
 <header class="page-head" id="top">
   <div class="wrap">
     <h1>Teaching</h1>
-    <p class="page-lede">I teach AI strategy, data analysis, and information systems. Students read the theory, argue a case, and build something that works.</p>
+    <p class="page-lede">I teach AI strategy, data analysis, and information systems.</p>
   </div>
 </header>
 <section id="areas"><div class="wrap"><div class="sec-head"><h2 class="sec-title">What I teach</h2></div>
@@ -63,25 +63,25 @@ addEventListener("pagereveal", e => { try { const d = sessionStorage.getItem("tu
 <div class="schools stag"><div class="school"><h3>KAIST</h3><p>College of Business</p><ul><li><b>AI Business Strategy</b><span>Winter 2026</span><span>In progress</span></li><li><b>AI Business Strategy</b><span>Fall 2026</span><span>57 students</span></li></ul></div><div class="school"><h3>UNIST</h3><p>Ulsan National Institute of Science and Technology</p><ul><li><b>Analytics Programming</b><span>Spring 2023</span><span>Rated 4.8/5.0</span></li><li><b>Text Mining</b><span>Spring 2023</span><span>Rated 4.7/5.0</span></li></ul></div></div>
 </div></section>
 <section id="aibs"><div class="wrap"><div class="sec-head"><h2 class="sec-title">AI Business Strategy</h2></div>
-<p class="sec-p">A graduate course at KAIST on how AI changes industries, organizations, and risk. Students learn a strategy theory, apply it to a company, and build an AI workflow.</p>
-<div class="cols stag"><div class="col"><h3>Topics</h3><ul><li>Economics of AI</li><li>Foundation model value chain</li><li>Competitive advantage</li><li>Business models and pricing</li><li>Platforms and the AI factory</li><li>Build or buy</li><li>Work and organization</li><li>Governance and risk</li></ul></div><div class="col"><h3>Theories</h3><ul><li>General purpose technology</li><li>Profiting from innovation</li><li>Five forces and the resource-based view</li><li>Network effects</li><li>Transaction cost economics</li><li>Task-based view of work</li><li>Agency theory</li><li>Real options</li></ul></div><div class="col"><h3>Hands-on builds</h3><ul><li>News research bot</li><li>Industry analysis agent</li><li>Investment debate bot</li><li>Automated briefing</li><li>Retrieval bot (RAG)</li><li>Bot with human approval</li><li>Red-teaming a bot</li><li>Shopping agent</li></ul></div></div>
+<p class="sec-p">A KAIST graduate course on how AI changes industries, competition, and organizations. <br>Students learn strategy theories, apply them to real companies, and build AI workflows.</p>
+<div class="cols stag"><div class="col"><h3>Topics</h3><ul><li>Economics of AI</li><li>Foundation model value chain</li><li>Competitive advantage</li><li>Business models and pricing</li><li>Platforms and the AI factory</li><li>Build or buy</li><li>Work and organization</li><li>Governance and risk</li></ul></div><div class="col"><h3>Theories</h3><ul><li>General purpose technology</li><li>Profiting from innovation</li><li>Five forces and the resource-based view</li><li>Network effects</li><li>Transaction cost economics</li><li>Task-based view of work</li><li>Agency theory</li><li>Real options</li></ul></div><div class="col"><h3>Hands-on builds</h3><ul><li>News research bot</li><li>Industry analysis agent</li><li>Investment debate bot</li><li>Automated briefing</li><li>Retrieval bot (RAG)</li><li>Bot with human approval</li><li>Bot red-teaming</li><li>Shopping agent</li></ul></div></div>
 </div></section>
 <section id="students"><div class="wrap"><div class="sec-head"><h2 class="sec-title">Student projects</h2><span class="sec-n">15</span></div>
-<p class="sec-p">Final projects from AI Business Strategy, Fall 2026. Each team picked a real problem and built a working service for it.</p>
-<div class="cards three stag"><article class="card st"><img src="assets/teams/01.webp" width="1200" height="675" loading="lazy" alt="Title slide of Early Bud"><div class="card-b"><h3 class="card-t">Early Bud</h3><p>Finds rising beauty brands for merchandisers by crossing YouTube mentions with search growth, and mails a weekly top five.</p></div></article>
-<article class="card st"><img src="assets/teams/02.webp" width="1200" height="675" loading="lazy" alt="Title slide of FollowIt"><div class="card-b"><h3 class="card-t">FollowIt</h3><p>Two AI models read the same meeting and list the to-dos. A person checks the disagreements and possible omissions before the tasks reach the board.</p></div></article>
-<article class="card st"><img src="assets/teams/03.webp" width="1200" height="675" loading="lazy" alt="Title slide of Chloe"><div class="card-b"><h3 class="card-t">Chloe</h3><p>A marketing partner for one-person brands that plans, writes, and keeps what it learns in its own wiki.</p></div></article>
+<p class="sec-p">Final projects from the Fall 2026 AI Business Strategy course. Each team chose a real problem and built a working service to solve it.</p>
+<div class="cards three stag"><article class="card st"><img src="assets/teams/01.webp" width="1200" height="675" loading="lazy" alt="Title slide of Early Bud"><div class="card-b"><h3 class="card-t">Early Bud</h3><p>Finds rising beauty brands for merchandisers by combining growth in YouTube mentions and searches, and emails a weekly top five.</p></div></article>
+<article class="card st"><img src="assets/teams/02.webp" width="1200" height="675" loading="lazy" alt="Title slide of FollowIt"><div class="card-b"><h3 class="card-t">FollowIt</h3><p>Two AI models read the same meeting notes and list the action items. A person checks where they disagree and what they may have missed before the tasks reach the board.</p></div></article>
+<article class="card st"><img src="assets/teams/03.webp" width="1200" height="675" loading="lazy" alt="Title slide of Chloe"><div class="card-b"><h3 class="card-t">Chloe</h3><p>A marketing partner for <span class="nw">one-person</span> brands that plans, writes, and keeps what it learns in its own wiki.</p></div></article>
 <article class="card st"><img src="assets/teams/04.webp" width="1200" height="675" loading="lazy" alt="Title slide of Proposal Desk"><div class="card-b"><h3 class="card-t">Proposal Desk</h3><p>Collects public notices for an online exhibition company and drafts a proposal for each one worth answering.</p></div></article>
 <article class="card st"><img src="assets/teams/05.webp" width="1200" height="675" loading="lazy" alt="Title slide of StayCheck"><div class="card-b"><h3 class="card-t">StayCheck</h3><p>Reads hotel reviews from four sites against the traveler's own criteria and reports recurring complaints.</p></div></article>
-<article class="card st"><img src="assets/teams/06.webp" width="1200" height="675" loading="lazy" alt="Title slide of FeedReady"><div class="card-b"><h3 class="card-t">FeedReady</h3><p>Checks product pages for AI shopping channels, fills in missing attributes, and waits for a person to approve.</p></div></article>
+<article class="card st"><img src="assets/teams/06.webp" width="1200" height="675" loading="lazy" alt="Title slide of FeedReady"><div class="card-b"><h3 class="card-t">FeedReady</h3><p>Checks product data for AI shopping channels, fills in missing attributes, and waits for a person to approve.</p></div></article>
 <article class="card st"><img src="assets/teams/07.webp" width="1200" height="675" loading="lazy" alt="Title slide of GTA"><div class="card-b"><h3 class="card-t">GTA</h3><p>Joins a group chat, works out who can play golf when, and watches for open tee times every ten minutes.</p></div></article>
 <article class="card st"><img src="assets/teams/08.webp" width="1200" height="675" loading="lazy" alt="Title slide of SINERGY"><div class="card-b"><h3 class="card-t">SINERGY</h3><p>Starts from the synergy a company needs, then finds targets, estimates a price, and runs a mock investment committee.</p></div></article>
 <article class="card st"><img src="assets/teams/09.webp" width="1200" height="675" loading="lazy" alt="Title slide of Solo Coach Operations"><div class="card-b"><h3 class="card-t">Solo Coach Operations</h3><p>Runs booking, payment checks, meeting links, reminders, and questions for coaches who work alone.</p></div></article>
 <article class="card st"><img src="assets/teams/10.webp" width="1200" height="675" loading="lazy" alt="Title slide of AI Peer Review Council"><div class="card-b"><h3 class="card-t">AI Peer Review Council</h3><p>Four specialist reviewers read a manuscript, and two more agents debate their comments for two rounds. A comment survives only if it quotes the manuscript.</p></div></article>
 <article class="card st"><img src="assets/teams/11.webp" width="1200" height="675" loading="lazy" alt="Title slide of VC Review Agent"><div class="card-b"><h3 class="card-t">VC Review Agent</h3><p>Ten virtual reviewers score a startup's pitch deck, and three debate it before an investor reads it.</p></div></article>
-<article class="card st"><img src="assets/teams/12.webp" width="1200" height="675" loading="lazy" alt="Title slide of Panel Lab"><div class="card-b"><h3 class="card-t">Panel Lab</h3><p>Asks a panel of 71 synthetic consumers to compare products before a real survey is run.</p></div></article>
-<article class="card st"><img src="assets/teams/13.webp" width="1200" height="675" loading="lazy" alt="Title slide of NicheScholar"><div class="card-b"><h3 class="card-t">NicheScholar</h3><p>Narrows 240 papers to the 20 closest to an idea, compares them on five axes, and verifies every citation.</p></div></article>
-<article class="card st"><img src="assets/teams/14.webp" width="1200" height="675" loading="lazy" alt="Title slide of Pitch or Pivot"><div class="card-b"><h3 class="card-t">Pitch or Pivot</h3><p>An investor, a marketer, and a developer attack a startup idea with real failure cases. Ideas that cannot answer get a seven-day test plan.</p></div></article>
+<article class="card st"><img src="assets/teams/12.webp" width="1200" height="675" loading="lazy" alt="Title slide of Panel Lab"><div class="card-b"><h3 class="card-t">Panel Lab</h3><p>Asks a panel of synthetic consumers to rate product ideas before a real survey is run.</p></div></article>
+<article class="card st"><img src="assets/teams/13.webp" width="1200" height="675" loading="lazy" alt="Title slide of NicheScholar"><div class="card-b"><h3 class="card-t">NicheScholar</h3><p>Narrows 240 papers to the 20 closest to an idea, compares them on five dimensions, and checks that every paper it cites exists.</p></div></article>
+<article class="card st"><img src="assets/teams/14.webp" width="1200" height="675" loading="lazy" alt="Title slide of Pitch or Pivot"><div class="card-b"><h3 class="card-t">Pitch or Pivot</h3><p>An investor, a marketer, and a developer challenge a startup idea with real failure cases. Ideas that do not hold up get a <span class="nw">seven-day</span> test plan.</p></div></article>
 <article class="card st"><img src="assets/teams/15.webp" width="1200" height="675" loading="lazy" alt="Title slide of Price Watch"><div class="card-b"><h3 class="card-t">Price Watch</h3><p>Looks for sellers who break a brand's minimum advertised price, converts prices to dollars, and saves the evidence for a person to judge.</p></div></article>
 </div>
 </div></section>
@@ -93,6 +93,6 @@ addEventListener("pagereveal", e => { try { const d = sessionStorage.getItem("tu
   </div>
 </footer>
 
-<script src="assets/site.js?v=20261223b" defer></script>
+<script src="assets/site.js?v=20261230" defer></script>
 </body>
 </html>

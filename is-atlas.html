@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Inter only fills accented Latin that Pretendard lacks; loaded without holding the first paint -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="assets/site.css?v=20261223b">
+<link rel="stylesheet" href="assets/site.css?v=20261230">
 <script>
 /* page turns slide in the direction of travel (site.js sets it) */
 addEventListener("pagereveal", e => { try { const d = sessionStorage.getItem("turn"); sessionStorage.removeItem("turn"); const v = e.viewTransition; if (!v) return; if (d) v.types.add(d); v.ready.catch(() => {}); v.finished.catch(() => {}); } catch (x) {} });
@@ -64,7 +64,7 @@ addEventListener("pagereveal", e => { try { const d = sessionStorage.getItem("tu
         </button>
       </div>
       <div class="atlas-intro">
-        <p class="atlas-sub">A public research map of nine leading journals in information systems and related fields, which I build and run. New papers, research trends, and coauthor networks, updated every week.</p>
+        <p class="atlas-sub">A public map of research in nine leading journals in information systems and related fields. I build and run it, and update it every week with new papers, research trends, and coauthor networks.</p>
         <dl class="atlas-stats">
           <div><dt>Journals</dt><dd data-k="n_journals">9</dd></div>
           <div><dt>Papers</dt><dd data-k="n_papers">24,000+</dd></div>
@@ -80,7 +80,7 @@ addEventListener("pagereveal", e => { try { const d = sessionStorage.getItem("tu
 </section>
 <section id="atlas-find"><div class="wrap">
   <h2 class="sec-title">Search your name</h2>
-  <p class="sec-p">Each author in IS Atlas has a page. <br>Look up yourself, a coauthor, or someone whose work you follow.</p>
+  <p class="sec-p">Every author in IS Atlas has a page. <br>Look up yourself, a coauthor, or someone whose work you follow.</p>
   <form class="find" action="https://isatlas.org/search" method="get" target="_blank" rel="noopener" role="search">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     <input type="search" name="q" aria-label="Search IS Atlas" placeholder="Papers, authors, theories, topics, methods" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" required>
@@ -100,6 +100,6 @@ addEventListener("pagereveal", e => { try { const d = sessionStorage.getItem("tu
   </div>
 </footer>
 
-<script src="assets/site.js?v=20261223b" defer></script>
+<script src="assets/site.js?v=20261230" defer></script>
 </body>
 </html>
