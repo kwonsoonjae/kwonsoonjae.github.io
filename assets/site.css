@@ -549,14 +549,18 @@ details[open].entry.p-abs .e-body { padding: 14px 0 0; }
 .m-grow { animation: m-grow 6s cubic-bezier(.4,0,.2,1) 2.6s infinite; transform-origin: 562px 160px; }
 @keyframes m-grow { 0%, 6% { transform: scaleY(.37); } 32%, 92% { transform: none; } 100% { transform: scaleY(.37); } }
 @media (prefers-reduced-motion: reduce) { [class^="m-"], .m-flow path { animation: none; } }
-.school { padding: 6px 0 8px; }
-.school + .school { margin-top: 40px; }
-.school h3 { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding: 0 0 20px; }
+.sub { font-size: clamp(22px, 2.2vw, 27px); font-weight: 700; letter-spacing: -.035em; line-height: 1.2; margin: 8px 0 20px; scroll-margin-top: 100px; }
+.sub .sec-n { margin-left: 10px; }
+.cols + .sub { margin-top: 56px; }
+.sub-p { color: var(--muted); font-size: 16px; margin: -10px 0 24px; text-wrap: pretty; }
+.schools { display: grid; gap: 24px; }
+.school { border: 1px solid #2c2c2a; border-radius: 12px; overflow: hidden; background: #0e0e0e; }
+.school h3 { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 84px; padding: 20px 28px; background: #1a1a19; }
 .school h3 img { display: block; width: 124px; height: auto; }
 .school h3 small { font-size: 15px; font-weight: 500; line-height: 22px; letter-spacing: 0; color: var(--muted); }
 .school ul { list-style: none; }
-.school li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 32px; padding: 22px 0 23px; border-top: 1px solid var(--line); }
-.school li:last-child { border-bottom: 1px solid var(--line); }
+.school li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 32px; margin: 0 28px; padding: 24px 0 25px; }
+.school li + li { border-top: 1px solid var(--line); }
 .school h4 { font-size: 24px; font-weight: 700; letter-spacing: -.03em; line-height: 1.25; }
 .school li p { font-size: 16px; line-height: 1.55; color: var(--muted); margin-top: 5px; text-wrap: pretty; }
 .school li .when { font-size: 15px; line-height: 1.7; margin-top: 4px; }
@@ -565,7 +569,7 @@ details[open].entry.p-abs .e-body { padding: 14px 0 0; }
 .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .col { padding: 24px 24px 26px; border-left: 1px solid var(--line); }
 .col:first-child { padding-left: 0; border-left: 0; }
-.col h3 { font-size: 16px; font-weight: 700; color: var(--accent); margin-bottom: 10px; }
+.col h4 { font-size: 16px; font-weight: 700; color: var(--accent); margin-bottom: 10px; }
 .col ul { list-style: none; }
 .col li { font-size: 16px; line-height: 1.45; padding: 5px 0; }
 
@@ -673,9 +677,9 @@ section.record { padding: 72px 0; }
   .row .fig { border-right: 0; border-bottom: 1px solid var(--line); }
   .card-b { padding: 20px 20px 22px; }
   .venue { font-size: 17px; }
-  .school h3 { flex-direction: column; gap: 10px; padding-bottom: 16px; }
+  .school h3 { flex-direction: column; align-items: flex-start; gap: 10px; padding: 20px; }
   .school h3 small { font-size: 14px; line-height: 1.45; text-wrap: balance; }
-  .school li { grid-template-columns: minmax(0, 1fr); padding: 18px 0 20px; }
+  .school li { grid-template-columns: minmax(0, 1fr); margin: 0 20px; padding: 19px 0 20px; }
   .school h4 { font-size: 21px; }
   .when span { grid-template-columns: 92px auto; }
   .col, .col:first-child { padding: 20px 0; border-left: 0; }
