@@ -738,3 +738,12 @@ section.record { padding: 72px 0; }
 /* no one-word last lines */
 .page-lede, .sec-p, .atlas-sub { text-wrap: pretty; }
 .rec-sub li, .atlas-list a, .find-eg a { text-wrap: balance; }
+.av-sound[hidden] { display: none; }
+
+/* page not found */
+.missing { min-height: calc(100svh - 150px); display: grid; align-items: center; }
+.missing h1 { font-size: clamp(40px, 6vw, 76px); font-weight: 800; letter-spacing: -.045em; line-height: 1.1; }
+.btn-home { display: inline-block; margin-top: 28px; padding: 14px 20px; border-radius: 6px; background: #dceeb1; color: #101010; font-weight: 600; text-decoration: none; }
+.btn-home:hover { background: #e8f5c8; }
+.missing > .wrap { width: 100%; }
+.missing .page-lede { margin-top: 18px; }

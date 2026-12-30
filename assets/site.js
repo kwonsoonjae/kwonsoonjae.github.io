@@ -91,13 +91,16 @@
   rest();
   onScroll();
 
+  const yr = $("#year");
+  if (yr) yr.textContent = Math.max(2026, new Date().getFullYear());
+
   /* ---------- IS Atlas promo: load near view, play muted while on screen ---------- */
   const vid = $("#atlas-video");
   if (vid) {
     const srcs = $$("source", vid), snd = $(".av-sound");
     let loaded = false;
     const load = () => { if (loaded) return; loaded = true; srcs.forEach(x => x.src = x.dataset.src); vid.load(); };
-    if (calm) { vid.controls = true; vid.preload = "metadata"; load(); }
+    if (calm) { snd.hidden = true; vid.controls = true; vid.preload = "metadata"; load(); }
     else {
       new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) load(); }), { rootMargin: "600px 0px" }).observe(vid);
       new IntersectionObserver(es => es.forEach(e => {

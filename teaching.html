@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Inter only fills accented Latin that Pretendard lacks; loaded without holding the first paint -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="assets/site.css?v=20261230k">
+<link rel="stylesheet" href="assets/site.css?v=20261230l">
 <script>
 /* page turns slide in the direction of travel (site.js sets it) */
 addEventListener("pagereveal", e => { try { const d = sessionStorage.getItem("turn"); sessionStorage.removeItem("turn"); const v = e.viewTransition; if (!v) return; if (d) v.types.add(d); v.ready.catch(() => {}); v.finished.catch(() => {}); } catch (x) {} });
@@ -53,7 +53,7 @@ addEventListener("pagereveal", e => { try { const d = sessionStorage.getItem("tu
 <header class="page-head" id="top">
   <div class="wrap">
     <h1>Teaching</h1>
-    <p class="page-lede">I teach AI strategy, data analysis, and information systems.</p>
+    <p class="page-lede">I teach information systems, research methods, data and programming, and AI strategy.</p>
   </div>
 </header>
 <section id="areas"><div class="wrap"><div class="sec-head"><h2 class="sec-title">What I Teach</h2></div>
@@ -93,10 +93,10 @@ addEventListener("pagereveal", e => { try { const d = sessionStorage.getItem("tu
 <nav class="next" aria-label="Next page"><div class="wrap"><a href="is-atlas.html"><span class="next-k">Next</span><span class="next-t">IS Atlas</span><kbd class="next-key" aria-hidden="true">or press the right arrow key</kbd></a></div></nav>
 <footer>
   <div class="wrap">
-    <span>© 2026 Soonjae Kwon&nbsp;· 권순재</span>
+    <span>© <span id="year">2026</span> Soonjae Kwon&nbsp;· 권순재</span>
   </div>
 </footer>
 
-<script src="assets/site.js?v=20261230k" defer></script>
+<script src="assets/site.js?v=20261230l" defer></script>
 </body>
 </html>
