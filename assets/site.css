@@ -712,8 +712,7 @@ section.record { padding: 72px 0; }
   .row .fig { border-right: 0; border-bottom: 1px solid var(--line); }
   .card-b { padding: 20px 20px 22px; }
   .venue { font-size: 17px; }
-  .school h3 { flex-direction: column; align-items: flex-start; gap: 10px; padding: 20px; }
-  .school h3 small { font-size: 14px; line-height: 1.45; text-wrap: balance; }
+  .school h3 { min-height: 72px; padding: 16px 20px; }
   .school li { grid-template-columns: minmax(0, 1fr); margin: 0 20px; padding: 19px 0 20px; }
   .school h4 { font-size: 21px; }
   .when span { grid-template-columns: 92px auto; }
@@ -749,3 +748,4 @@ section.record { padding: 72px 0; }
 .missing .page-lede { margin-top: 18px; }
 
 .page-lede { max-width: none; }
+@media (max-width: 640px) { .school h3 small { display: none; } }
