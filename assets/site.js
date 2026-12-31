@@ -95,23 +95,34 @@
   /* ---------- IS Atlas promo: load near view, play muted while on screen ---------- */
   const vid = $("#atlas-video");
   if (vid) {
-    const srcs = $$("source", vid), snd = $(".av-sound");
-    let loaded = false;
+    const srcs = $$("source", vid), snd = $(".av-sound"), tog = $(".av-play");
+    let loaded = false, held = false; /* held: the visitor stopped it, so scrolling must not restart it */
+    const hold = on => { held = on; tog.classList.toggle("held", on); tog.setAttribute("aria-label", on ? "Play video" : "Pause video"); };
+    const play = () => { load(); vid.play().catch(e => { if (e.name === "NotAllowedError") hold(true); }); };
     const load = () => { if (loaded) return; loaded = true; srcs.forEach(x => x.src = x.dataset.src); vid.load(); };
-    if (calm) { snd.hidden = true; vid.controls = true; vid.preload = "metadata"; load(); }
+    if (calm) { snd.hidden = tog.hidden = true; vid.controls = true; vid.preload = "metadata"; load(); }
     else {
       new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) load(); }), { rootMargin: "600px 0px" }).observe(vid);
       new IntersectionObserver(es => es.forEach(e => {
-        if (e.intersectionRatio >= .5) { load(); vid.play().catch(() => {}); } else vid.pause();
+        if (e.intersectionRatio >= .5) { if (!held) play(); } else vid.pause();
       }), { threshold: [0, .5] }).observe(vid);
     }
+    tog.addEventListener("click", () => { hold(!held); if (held) vid.pause(); else play(); });
     snd.addEventListener("click", () => {
       vid.muted = !vid.muted;
       snd.setAttribute("aria-pressed", String(!vid.muted));
       snd.setAttribute("aria-label", vid.muted ? "Turn sound on" : "Turn sound off");
-      if (!vid.muted) { load(); vid.play().catch(() => {}); }
+      if (!vid.muted) { hold(false); play(); }
     });
   }
+
+  /* ---------- abstracts: a second way to close, at the end of the text ---------- */
+  $$(".abs-close").forEach(b => b.addEventListener("click", () => {
+    const d = b.closest("details"), s = $("summary", d);
+    d.open = false;
+    s.focus({ preventScroll: true });
+    if (s.getBoundingClientRect().top < bar.offsetHeight + 12) s.scrollIntoView({ block: "center", behavior: "instant" });
+  }));
 
   /* ---------- turn pages: arrow keys, or a sideways swipe on touch screens ---------- */
   const order = ["./", ...links.map(a => a.getAttribute("href"))];

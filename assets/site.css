@@ -786,3 +786,34 @@ section.record { padding: 72px 0; }
   #education { margin-top: 60px; }
   #experience { margin-top: 44px; }
 }
+
+/* the menu stays in the same place on every page */
+@media (min-width: 921px) { .page-index .topbar .wrap { max-width: 1120px; } html { scrollbar-gutter: stable; } }
+
+/* small buttons look the same but take a finger-sized tap */
+.e-links a, details.entry.p-abs summary, .al-head a, .home .btn, .av-sound, .find-eg a { position: relative; }
+.av-sound { position: absolute; }
+.e-links a::before, details.entry.p-abs summary::before, .al-head a::before, .home .btn::before, .av-sound::before, .find-eg a::before {
+  content: ""; position: absolute; inset: -5px; width: auto; background: none; transform: none; }
+.al-head a::before { inset: -11px -10px; }
+.home .btn::before { inset: -4px; }
+
+/* IS Atlas video: tap to stop, tap again to go on */
+.av-play { position: absolute; inset: 0; display: grid; place-items: center; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
+.av-play[hidden] { display: none; }
+.av-play:focus-visible { outline-offset: -4px; border-radius: 12px; }
+.av-play svg { box-sizing: border-box; width: 64px; height: 64px; padding: 17px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .14); background: rgba(10, 10, 10, .72); opacity: 0; transition: opacity .2s; }
+.av-play.held svg { opacity: 1; }
+
+/* small grey labels: at least 4.5:1 */
+.atlas-stats dt, .e-lbl, footer { color: #8b8b87; }
+
+/* close button at the end of an abstract */
+.abs-close { display: none; margin-top: 16px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 5px; background: none; color: var(--muted); font: 500 12.5px/1.65 var(--sans); cursor: pointer; position: relative; transition: border-color .2s, color .2s; }
+.js .abs-close { display: block; }
+.abs-close::before { content: ""; position: absolute; inset: -5px; }
+.abs-close:hover { border-color: var(--accent); color: var(--accent); }
+
+/* last page: back to the start */
+.next.back a::after { content: "←"; }
+.next.back a:hover::after { transform: translateX(-6px); }

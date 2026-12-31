@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Inter only fills accented Latin that Pretendard lacks; loaded without holding the first paint -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="assets/site.css?v=20261230t">
+<link rel="stylesheet" href="assets/site.css?v=20261231a">
 <script>
 /* page turns slide in the direction of travel (site.js sets it) */
 addEventListener("pagereveal", e => { try { const d = sessionStorage.getItem("turn"); sessionStorage.removeItem("turn"); const v = e.viewTransition; if (!v) return; if (d) v.types.add(d); v.ready.catch(() => {}); v.finished.catch(() => {}); } catch (x) {} });
@@ -58,6 +58,9 @@ addEventListener("pagereveal", e => { try { const d = sessionStorage.getItem("tu
           <source data-src="assets/isatlas-promo.av1.mp4" type='video/mp4; codecs="av01.0.08M.08, opus"'>
           <source data-src="assets/isatlas-promo.mp4" type="video/mp4">
         </video>
+        <button class="av-play" type="button" aria-label="Pause video">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+        </button>
         <button class="av-sound" type="button" aria-pressed="false" aria-label="Turn sound on">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="off" d="M17 9.5l5 5M22 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         </button>
@@ -82,23 +85,24 @@ addEventListener("pagereveal", e => { try { const d = sessionStorage.getItem("tu
   <p class="sec-p">Every author in IS Atlas has a page. <br>Look up yourself, a coauthor, or someone whose work you follow.</p>
   <form class="find" action="https://isatlas.org/search" method="get" target="_blank" rel="noopener" role="search">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    <input type="search" name="q" aria-label="Search IS Atlas" placeholder="Papers, authors, theories, topics, methods" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" required>
+    <input type="search" name="q" aria-label="Search IS Atlas" placeholder="Try your name" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" required>
     <button type="submit">Search</button>
   </form>
   <ul class="find-eg">
-    <li><a href="https://isatlas.org/author/A5081945449" target="_blank" rel="noopener"><span>Author</span>Oh Wonseok</a></li>
+    <li><a href="https://isatlas.org/author/A5081945449" target="_blank" rel="noopener"><span>Author</span>Wonseok Oh</a></li>
     <li><a href="https://isatlas.org/field/theory/technology-acceptance" target="_blank" rel="noopener"><span>Theory</span>Technology acceptance model</a></li>
     <li><a href="https://isatlas.org/paper/W3151685851" target="_blank" rel="noopener"><span>Paper</span>Design Science in Information Systems Research</a></li>
   </ul>
 </div></section>
 <script type="application/json" id="atlas-data">{"latest":[{"venue":"ISR","title":"AI Outsourcing under Free-Riding: Data, Talent, and Computing Resources","date":"2026-12-18","url":"https://isatlas.org/paper/W7252868778"},{"venue":"ISR","title":"So You Think You are Safe? Implications of Quality Uncertainty in Security Software","date":"2026-12-17","url":"https://isatlas.org/paper/W1177422127"},{"venue":"ISR","title":"Decision Considerations Influencing Information Systems Modularity: A Multimethod Study of LEGO","date":"2026-12-16","url":"https://isatlas.org/paper/W7236438626"}]}</script>
 
+<nav class="next back" aria-label="Back to the main page"><div class="wrap"><a href="./"><span class="next-k">Back to</span><span class="next-t">Home</span></a></div></nav>
 <footer>
   <div class="wrap">
     <span>© <span id="year">2026</span> Soonjae Kwon&nbsp;· 권순재</span>
   </div>
 </footer>
 
-<script src="assets/site.js?v=20261230t" defer></script>
+<script src="assets/site.js?v=20261231a" defer></script>
 </body>
 </html>
