@@ -817,3 +817,25 @@ section.record { padding: 72px 0; }
 /* last page: back to the start */
 .next.back a::after { content: "←"; }
 .next.back a:hover::after { transform: translateX(-6px); }
+
+/* tablets: education and experience side by side, as on a wide screen */
+@media (min-width: 640px) and (max-width: 920px) {
+  .home-grid { grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); }
+  .home-photo, .home-id { grid-column: 1 / -1; }
+  #education { grid-column: 1; }
+  #experience { grid-column: 2; }
+}
+
+/* an open abstract: the figure stays in view beside the text */
+@media (min-width: 768px) {
+  .row { overflow: clip; }
+  .row .fig > svg { position: sticky; top: 72px; }
+}
+
+/* new papers on narrow screens: the date sits under the journal */
+@media (max-width: 920px) {
+  .page-atlas .atlas-list a { grid-template-columns: 48px minmax(0, 1fr); grid-template-rows: auto 1fr; row-gap: 1px; align-items: start; }
+  .page-atlas .atlas-list .v { line-height: 22px; }
+  .page-atlas .atlas-list .t { grid-column: 2; grid-row: 1 / span 2; }
+  .page-atlas .atlas-list .d { display: block; grid-column: 1; grid-row: 2; font-size: 12.5px; }
+}
